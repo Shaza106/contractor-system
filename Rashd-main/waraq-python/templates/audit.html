@@ -1,0 +1,2 @@
+{% extends 'base.html' %}{% block content %}<h1>سجل التغييرات</h1>{% for r in rows %}<section class="panel"><b>{{ r.username }}</b> · {{ r.action }} · {{ r.target }} <small>{{ r.created_at }}</small>
+{% for k,v in r.changes.items() %}<div>{{ k }}: <del>{{ v[0] if v[0] is not none else '—' }}</del> ← {{ v[1] if v[1] is not none else '—' }}</div>{% endfor %}</section>{% else %}<p>لا توجد تغييرات بعد.</p>{% endfor %}{% endblock %}

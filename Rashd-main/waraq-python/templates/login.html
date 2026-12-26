@@ -1,0 +1,12 @@
+{% extends 'base.html' %}{% block scene %}{% endblock %}{% block title %}نظام إدارة المقاولات{% endblock %}{% block content %}
+<div class="stage2" data-slides='{{ slides|tojson }}' data-seconds="{{ seconds }}">
+<div class="backdrop" aria-hidden="true"><img src="{{ slides[0] }}" alt="" class="on"><img alt=""></div>
+<nav class="glass" aria-label="التنقل"><a href="#story">الرئيسية</a><a href="#login">دخول</a></nav>
+<header class="half" id="story"><div class="hero2-copy"><p class="eyebrow">منصة المقاولات والإنشاءات</p><h1>نبني بإتقان،<br>وندير بدقّة</h1><p>مشاريعك وعقودك وماليتك ومستنداتك في نظام هندسي واحد.</p><a class="pill" href="#login">{{ 'إنشاء حساب المدير' if first else 'دخول إلى النظام' }}</a></div></header>
+<section class="half" id="login"><form class="panel login" method="post" action="{{ url_for('login') }}#login"><h1>{{ 'إنشاء حساب المدير' if first else 'تسجيل الدخول' }}</h1>
+{% for m in get_flashed_messages() %}<p class="error" role="status">{{ m }}</p>{% endfor %}{% if error %}<p class="error" role="alert">{{ error }}</p>{% endif %}<input type="hidden" name="csrf" value="{{ session.csrf }}">
+<label>اسم المستخدم<input name="username" required autocomplete="username"></label><label>كلمة المرور<input type="password" name="password" required {% if first %}minlength="8"{% endif %}></label>
+<button>{{ 'إنشاء الحساب' if first else 'دخول' }}</button></form>
+<ul class="facts">{% for k,l in [('projects','المشاريع'),('done','مكتملة'),('clients','العملاء'),('suppliers','الموردون')] %}<li><b>{{ stats[k] }}</b>{{ l }}</li>{% endfor %}</ul>
+<p class="depts">المشاريع والمراحل · الحسابات والمالية · العقود وعروض الأسعار · الموردون والمواد · اليوميات والمستندات · التقارير</p></section></div>
+<script src="{{ url_for('static',filename='slides.js') }}" defer></script>{% endblock %}
